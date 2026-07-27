@@ -1,0 +1,48 @@
+@model IEnumerable<ConsultaProdutos.Models.Produtos>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Id_produto)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Tbprd_nome)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Tbprd_precovenda)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.Id_produto)
+            </td>
+
+            <td>
+                @Html.DisplayFor(model => item.Tbprd_nome)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Tbprd_precovenda)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id_produto">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.Id_produto">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id_produto">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
