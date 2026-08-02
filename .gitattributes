@@ -1,7 +1,10 @@
 ###############################################################################
 # Set default behavior to automatically normalize line endings.
 ###############################################################################
-* text=auto
+# Força o GitHub a ignorar qualquer arquivo CSS do projeto no gráfico
+*.css linguist-vendored
+*.scss linguist-vendored
+wwwroot/**/* linguist-vendored
 
 ###############################################################################
 # Set default behavior for command prompt diff.
